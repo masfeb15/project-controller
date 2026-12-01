@@ -2421,6 +2421,7 @@ async function loadData(manual=false){
         console.log('BB colMap:', colMap, '| headerIdx:', headerIdx);
 
         const dataStart = headerIdx>-1 ? headerIdx+1 : 0;
+        window.BB_DIAG={rows:bbRows,headerIdx,colMap:Object.assign({},colMap),iK,iTP,iD,iKR};
         const newBB={}; let bbSkipKode=0,bbSkipTipe=0,bbN=0;
         bbRows.slice(dataStart).forEach(r=>{
           const kode=normKode(r[iK]);
@@ -5936,6 +5937,14 @@ const CC_RAW = [{"kode":"11483551","spi":"174/SPI","proyek":"RS LEONA KUPANG","j
 /* Aturan Realisasi Biaya (buku besar): semua DEBIT dijumlah, kecuali baris berketerangan CAD di kolom Debit; dikurangi baris berketerangan RETUR di kolom Kredit */
 const bbIsCad=t=>/\bCAD\b/i.test(t.ket||'');
 const bbIsRetur=t=>/\bRETUR\b/i.test(t.ket||'');
+
+function bbDiag(kode){
+  const D=window.BB_DIAG; if(!D) return '';
+  const R=D.rows, hit=[]; let cnt=0;
+  for(let i=0;i<R.length;i++){const r=R[i]; for(let j=0;j<r.length;j++){ if(String(r[j]).trim().replace(/\.0+$/,'')===String(kode)){cnt++; if(hit.length<3) hit.push((i+1)+'/kol'+(j+1)+(j===D.iK?'':'⚠')); break;}}}
+  const hdr=(R[D.headerIdx]||[]).map(x=>String(x).slice(0,10)).join('|');
+  return 'Diagnosa: CSV '+R.length.toLocaleString('id')+' baris · header baris '+(D.headerIdx+1)+' ['+hdr+'] · kolom Kode=ke-'+(D.iK+1)+', Tipe=ke-'+(D.iTP+1)+', Debit=ke-'+(D.iD+1)+' · baris berisi kode ini: '+cnt+(hit.length?' (baris/kolom: '+hit.join(', ')+')':'');
+}
 function bbBiaya(trans,cut){
   let deb=0,cad=0,ret=0;
   (trans||[]).forEach(t=>{
@@ -6229,7 +6238,8 @@ function showBB(kode) {
     <div class="bb-kpi"><div class="bb-kpi-l">Total Debit</div><div class="bb-kpi-v" style="color:var(--red)">Rp${Math.round(bbData.total_debit).toLocaleString('id')}</div></div>
     <div class="bb-kpi"><div class="bb-kpi-l">Total Kredit</div><div class="bb-kpi-v" style="color:var(--green)">${fmt(bbData.total_kredit,true)}</div></div>
     <div class="bb-kpi"><div class="bb-kpi-l">Realisasi Biaya</div><div class="bb-kpi-v" style="color:${bb2.net>=0?'var(--text)':'var(--red)'}">Rp${Math.round(bb2.net).toLocaleString('id')}</div></div>
-    <div class="bb-kpi" style="grid-column:1/-1;font-size:10px;color:var(--text3)">Realisasi Biaya = total Debit ${bb2.cad?'(tanpa CAD Rp'+Math.round(bb2.cad).toLocaleString('id')+')':'(tidak ada CAD)'} − Retur di Kredit ${bb2.ret?'Rp'+Math.round(bb2.ret).toLocaleString('id'):'(tidak ada)'} · ${bbData.trans.length} baris buku besar terbaca</div>`;
+    <div class="bb-kpi" style="grid-column:1/-1;font-size:10px;color:var(--text3)">Realisasi Biaya = total Debit ${bb2.cad?'(tanpa CAD Rp'+Math.round(bb2.cad).toLocaleString('id')+')':'(tidak ada CAD)'} − Retur di Kredit ${bb2.ret?'Rp'+Math.round(bb2.ret).toLocaleString('id'):'(tidak ada)'} · ${bbData.trans.length} baris buku besar terbaca</div>
+    <div class="bb-kpi" style="grid-column:1/-1;font-size:10px;color:var(--text3);font-family:var(--mono)">${bbDiag(kode)}</div>`;
   renderBB();
   $('cc-bb-panel').scrollIntoView({behavior:'smooth', block:'start'});
 }
