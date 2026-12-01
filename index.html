@@ -2387,20 +2387,22 @@ async function loadData(manual=false){
           if(kodeIdx>-1){
             headerIdx=i;
             // Map semua kolom by keyword
+            /* kolom pertama yang cocok menang — tabel bantu di sisi kanan sheet (mis. KODE PROYEK | RAB | REALISASI) tidak boleh menimpa kolom utama */
+            const setCol=(k,j)=>{if(colMap[k]==null) colMap[k]=j;};
             row.forEach((c,j)=>{
               const v=cl(c).toLowerCase();
-              if(v.includes('kode'))                                    colMap.KODE=j;
-              else if(v.includes('nama'))                                colMap.NAMA=j;
-              else if(v.includes('tanggal')||v==='tgl')                 colMap.TGL=j;
-              else if(v==='tipe'||v.includes('tipe transaksi'))         colMap.TIPE=j;
-              else if(v.includes('bukti'))                              colMap.BUKTI=j;
-              else if(v.includes('trans')||v.includes('no. trans'))     colMap.TRANS=j;
-              else if(v.includes('keterangan'))                         colMap.KET=j;
-              else if(v==='debit'||v==='debit '||v.trim()==='debit')    colMap.DEBIT=j;
-              else if(v==='kredit'||v==='kredit '||v.trim()==='kredit') colMap.KREDIT=j;
-              else if(v.includes('saldo'))                              colMap.SALDO=j;
-              else if(v.includes('departemen')||v.includes('dept'))     colMap.DEPT=j;
-              else if(v.includes('cabang'))                             colMap.CABANG=j;
+              if(v.includes('kode'))                                    setCol('KODE',j);
+              else if(v.includes('nama'))                                setCol('NAMA',j);
+              else if(v.includes('tanggal')||v==='tgl')                 setCol('TGL',j);
+              else if(v==='tipe'||v.includes('tipe transaksi'))         setCol('TIPE',j);
+              else if(v.includes('bukti'))                              setCol('BUKTI',j);
+              else if(v.includes('trans')||v.includes('no. trans'))     setCol('TRANS',j);
+              else if(v.includes('keterangan'))                         setCol('KET',j);
+              else if(v==='debit'||v==='debit '||v.trim()==='debit')    setCol('DEBIT',j);
+              else if(v==='kredit'||v==='kredit '||v.trim()==='kredit') setCol('KREDIT',j);
+              else if(v.includes('saldo'))                              setCol('SALDO',j);
+              else if(v.includes('departemen')||v.includes('dept'))     setCol('DEPT',j);
+              else if(v.includes('cabang'))                             setCol('CABANG',j);
             });
             break;
           }
