@@ -5761,7 +5761,8 @@ function buildTarget(keepOpts){
     {l:'Sisa Target',v:fmt(Math.max(0,A.tn-A.aktual),true),s:'target − aktual',c:'var(--amber)'},
     {l:'Proyek Tercapai',v:tercapai+' / '+A.n,s:A.n?osP(tercapai/A.n)+' · ada kenaikan progress':'—',c:'var(--cyan)'},
     {l:'Tidak Tercapai',v:String(A.fail),s:'tanggal target lewat, belum ada progress',c:'var(--red)'},
-    {l:'Di Luar Proyeksi',v:String(A.nLuar),s:fmt(A.aktualLuar,true)+' aktual nota',c:'var(--blue)'}
+    {l:'Di Luar Proyeksi',v:String(A.nLuar),s:fmt(A.aktualLuar,true)+' aktual nota',c:'var(--blue)'},
+    (()=>{const tot=A.aktual+A.aktualLuar, sel=tot-A.tn; return {l:'Aktual Nota Total Pencapaian',v:fmt(tot,true),s:(A.tn?osP(tot/A.tn):'—')+' dari target · selisih '+(sel>=0?'+':'−')+fmt(Math.abs(sel),true)+' · '+(tercapai+A.nLuar)+' proyek',c:'var(--teal,var(--cyan))'};})()
   ].map(s=>`<div class="mkor-kpi-card" style="border-top:3px solid ${kcB(s.c)}"><div class="mkor-kpi-l">${s.l}</div><div class="mkor-kpi-v" style="color:${kcT(s.c)};font-size:${String(s.v).length>16?12:15}px">${scwEsc(s.v)}</div><div class="mkor-kpi-s">${scwEsc(s.s)}</div></div>`).join('');
   const cnt={}; rows.forEach(r=>{cnt[r.status]=(cnt[r.status]||0)+1;});
   const curSt=$('tgt-stat').value;
