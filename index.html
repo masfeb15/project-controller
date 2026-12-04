@@ -605,9 +605,33 @@ td.t-dok{max-width:160px;overflow:hidden;text-overflow:ellipsis;font-size:11px;c
 #page-mgmt .mgt td.mgt-l{padding-left:10px}
 #page-mgmt .mgt thead th:first-child,#page-mgmt .mgt td.mgt-l{position:sticky;left:0;z-index:2;box-shadow:2px 0 0 #b6bcc6}
 #page-mgmt .mgt td.mgt-l{background:#fff}
+#page-mgmt .mgt-nas td.mgt-l{background:#dce6f1}
 #page-mgmt .mgt tbody tr:not(.mgt-band):not(.mgt-tot):not(.mgt-nas):nth-child(even) td{background:#f6f9fd}
 #page-mgmt .mgt tbody tr:not(.mgt-band):not(.mgt-tot):not(.mgt-nas):hover td{background:#e6f0ff}
 #page-mgmt .mgt-band td{padding:6px 10px;letter-spacing:.08em;text-align:left!important;position:sticky;left:0}
+/* tema gelap — mengikuti gaya tabel "Realisasi per Wilayah / Area" (Target Bulanan) */
+:root:not([data-theme="light"]) #page-mgmt .mgt-wrap{background:var(--surf);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+:root:not([data-theme="light"]) #page-mgmt .mgt{background:var(--surf);color:var(--text);border-color:var(--border)}
+:root:not([data-theme="light"]) #page-mgmt .mgt th,:root:not([data-theme="light"]) #page-mgmt .mgt td{color:var(--text);border:0;border-bottom:1px solid rgba(120,140,175,.18)}
+:root:not([data-theme="light"]) #page-mgmt .mgt th{background:var(--surf2);color:var(--text3);text-transform:uppercase;letter-spacing:.03em;font-size:.78em;border-bottom:1px solid var(--border)}
+:root:not([data-theme="light"]) #page-mgmt .mgt th[colspan]{font-size:.84em}
+:root:not([data-theme="light"]) #page-mgmt .mgt td.rp,:root:not([data-theme="light"]) #page-mgmt .mgt td.c,:root:not([data-theme="light"]) #page-mgmt .mgt td.p{font-family:var(--mono);font-size:.94em}
+:root:not([data-theme="light"]) #page-mgmt .mgt .mgt-w{background:var(--surf2);color:var(--text)}
+:root:not([data-theme="light"]) #page-mgmt .mgt .mgt-b{background:rgba(96,165,250,.22);color:#93c5fd}:root:not([data-theme="light"]) #page-mgmt .mgt .mgt-bs{background:rgba(96,165,250,.11);color:#93c5fd}
+:root:not([data-theme="light"]) #page-mgmt .mgt .mgt-g{background:rgba(146,208,80,.24);color:#a3e635}:root:not([data-theme="light"]) #page-mgmt .mgt .mgt-gs{background:rgba(146,208,80,.12);color:#a3e635}
+:root:not([data-theme="light"]) #page-mgmt .mgt .mgt-o{background:rgba(255,192,0,.22);color:#ffc000}:root:not([data-theme="light"]) #page-mgmt .mgt .mgt-os{background:rgba(255,192,0,.11);color:#ffc000}
+:root:not([data-theme="light"]) #page-mgmt .mgt td.mgt-l{background:var(--surf);color:var(--text);box-shadow:2px 0 0 var(--border)}
+:root:not([data-theme="light"]) #page-mgmt .mgt thead th:first-child{box-shadow:2px 0 0 var(--border)}
+:root:not([data-theme="light"]) #page-mgmt .mgt tbody tr:not(.mgt-band):not(.mgt-tot):not(.mgt-nas):nth-child(even) td{background:rgba(255,255,255,.028)}
+:root:not([data-theme="light"]) #page-mgmt .mgt tbody tr:not(.mgt-band):not(.mgt-tot):not(.mgt-nas):nth-child(even) td.mgt-l{background:#141c2c}
+:root:not([data-theme="light"]) #page-mgmt .mgt tbody tr:not(.mgt-band):not(.mgt-tot):not(.mgt-nas):hover td{background:var(--surf2)}
+:root:not([data-theme="light"]) #page-mgmt .mgt-b0,:root:not([data-theme="light"]) #page-mgmt .mgt-b0 td{background:rgba(255,255,0,.15)!important;color:#fde047!important}
+:root:not([data-theme="light"]) #page-mgmt .mgt-b1,:root:not([data-theme="light"]) #page-mgmt .mgt-b1 td{background:rgba(255,165,0,.20)!important;color:#fdba74!important}
+:root:not([data-theme="light"]) #page-mgmt .mgt-b2,:root:not([data-theme="light"]) #page-mgmt .mgt-b2 td{background:rgba(163,230,53,.15)!important;color:#bef264!important}
+:root:not([data-theme="light"]) #page-mgmt .mgt-b3,:root:not([data-theme="light"]) #page-mgmt .mgt-b3 td{background:rgba(157,195,230,.20)!important;color:#bfdbfe!important}
+:root:not([data-theme="light"]) #page-mgmt .mgt-nas td{background:rgba(157,195,230,.22)!important;color:#dbeafe!important}
+:root:not([data-theme="light"]) #page-mgmt .mgt-tot td,:root:not([data-theme="light"]) #page-mgmt .mgt-nas td{border-top:2px solid var(--border);font-weight:800}
+:root:not([data-theme="light"]) #page-mgmt .mgt-band td{font-size:.95em}
 .mgt-wrap{container-type:inline-size;overflow-x:auto}
 .mgt{border-collapse:collapse;width:100%;min-width:1560px;table-layout:fixed;font-size:11px;color:#111;background:#fff}
 .mgt th,.mgt td{border:1px solid #8a8f98;padding:4px 3px;color:#111;overflow-wrap:anywhere}
