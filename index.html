@@ -5516,7 +5516,7 @@ async function rkWeeklyImg(M,rows,cfg){
   const bins=M.bins, oneMonth=new Set(bins.map(b=>dm(b.from).k)).size===1;
   const wkn=(b,j)=>{const m=/W(\d+)/.exec(b.wk||b.lbl||''); return m?+m[1]:j+1;};
   const mk=(title,kind,date,get)=>rkTotals({title,kind,date,items:rkSort(rows.map(r=>Object.assign({sc:r.sc.toUpperCase(),area:r.area},get(r))))});
-  const tables=bins.map((b,j)=>({t:mk('MINGGU KE-'+wkn(b,j)+(oneMonth?'':' · '+dm(b.from).mn),'wk',dstr(b.from,b.to),r=>({p:r.b?r.b[j].n:0,r:r.b?r.b[j].v:0})),name:cfg.file+'_W'+wkn(b,j)+(oneMonth?'':'-'+dm(b.from).m)+'.png'}));
+  const tables=bins.map((b,j)=>({t:mk('MINGGU KE-'+wkn(b,j)+' '+dm(b.from).mn,'wk',dstr(b.from,b.to),r=>({p:r.b?r.b[j].n:0,r:r.b?r.b[j].v:0})),name:cfg.file+'_W'+wkn(b,j)+(oneMonth?'':'-'+dm(b.from).m)+'.png'}));
   if(bins.length>1){
     const first=bins[0], last=bins[bins.length-1];
     tables.push({t:mk(oneMonth?'TOTAL '+dm(first.from).mn+' S/D W'+wkn(last,bins.length-1):'TOTAL '+M.range.replace(/\'/g,'').toUpperCase(),'cum',dstr(first.from,last.to),r=>({p:r.n,r:r.v})),name:cfg.file+'_TOTAL.png'});
