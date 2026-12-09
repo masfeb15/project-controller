@@ -400,6 +400,43 @@ td.t-dok{max-width:160px;overflow:hidden;text-overflow:ellipsis;font-size:11px;c
 .wl-skip{margin-top:14px;font-size:11px;color:#6d908c;background:none;border:none;text-decoration:underline;cursor:pointer;font-family:inherit}
 @media (prefers-reduced-motion:reduce){#loader *{animation:none!important}}
 
+/* ══ LOGIN & MANAJEMEN USER ══ */
+#loader .gt{position:absolute;inset:0;background:var(--k-mint);color:var(--k-ink);display:none;flex-direction:column;align-items:center;justify-content:center;overflow:auto;padding:24px}
+#loader.gt-on .sp{opacity:0;pointer-events:none}#loader.gt-on .gt{display:flex;animation:wlIn .5s ease both}
+.gt-card{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:stretch}
+.gt-logo{width:72px;height:72px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(6,59,64,.25);margin:0 auto 14px}.gt-logo img{width:100%;height:100%;object-fit:cover}
+.gt h1{font-size:24px;font-weight:800;text-align:center;margin:0 0 4px}.gt p.s{font-size:13px;color:#4f7f7b;text-align:center;margin:0 0 20px}
+.gt label{font-size:12px;font-weight:700;margin:10px 0 5px;color:#25585a}
+.gt input[type=email],.gt input[type=password]{height:48px;border-radius:14px;border:1.5px solid #b9d8d4;background:#fff;padding:0 16px;font:inherit;font-size:15px;color:var(--k-ink);outline:none}
+.gt input:focus{border-color:#0a8f86;box-shadow:0 0 0 3px rgba(34,255,228,.35)}
+.gt .rm{display:flex;align-items:center;gap:8px;font-size:12px;color:#4f7f7b;margin:12px 0 4px}
+.gt .err{background:#ffe7e7;color:#a11;border:1px solid #f3b4b4;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-bottom:8px}
+.gt .wl-btn{margin-top:14px;max-width:none}
+.gt .hint{font-size:11.5px;color:#6d908c;text-align:center;margin-top:16px;line-height:1.5}
+.u-chip{position:relative}
+.u-chip>button{display:flex;align-items:center;gap:7px;background:var(--surf);border:1px solid var(--border);border-radius:20px;padding:3px 10px 3px 4px;color:var(--text);font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.u-av{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.u-menu{position:absolute;right:0;top:calc(100% + 8px);width:250px;background:var(--surf);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.4);padding:8px;z-index:300;display:none}
+.u-menu.open{display:block}
+.u-menu .who{padding:8px 10px 10px;border-bottom:1px solid var(--border);margin-bottom:6px}.u-menu .who b{display:block;font-size:13px}.u-menu .who span{font-size:11px;color:var(--text3);word-break:break-all}
+.u-role{display:inline-block;margin-top:5px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;letter-spacing:.04em}
+.u-role.ADMIN{background:rgba(239,68,68,.15);color:#f87171}.u-role.EDITOR{background:rgba(245,158,11,.15);color:#fbbf24}.u-role.VIEWER{background:rgba(96,165,250,.15);color:#60a5fa}
+.u-menu button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--text2);font:inherit;font-size:12.5px;padding:8px 10px;border-radius:8px;cursor:pointer}.u-menu button:hover{background:var(--surf2);color:var(--text)}
+.um-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.um-tbl th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text3);padding:9px 10px;border-bottom:1px solid var(--border);background:var(--surf2)}
+.um-tbl td{padding:10px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+.um-tbl td b{color:var(--text)}.um-off{opacity:.5}
+.um-st{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:10px}.um-st.AKTIF{background:rgba(34,197,94,.15);color:#4ade80}.um-st.NONAKTIF{background:rgba(148,163,184,.18);color:#94a3b8}
+.um-ov{position:fixed;inset:0;background:rgba(2,8,20,.65);z-index:600;display:none;align-items:center;justify-content:center;padding:16px}.um-ov.open{display:flex}
+.um-box{background:var(--surf);border:1px solid var(--border);border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:20px}
+.um-box h3{margin:0 0 14px;font-size:16px;color:var(--text)}
+.um-f{display:grid;gap:5px;margin-bottom:12px}.um-f label{font-size:11.5px;font-weight:700;color:var(--text3)}
+.um-f input,.um-f select{background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:9px 11px;font:inherit;font-size:13px;outline:none}
+.um-f input:focus,.um-f select:focus{border-color:var(--blue)}
+.um-ck{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:4px}.um-ck label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:var(--text2)}
+.um-act{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.um-err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#f87171;border-radius:8px;padding:8px 11px;font-size:12px;margin-bottom:10px}
+
 /* ── TOAST ── */
 #toast{position:fixed;bottom:70px;right:14px;z-index:400;padding:9px 14px;border-radius:9px;font-size:12px;font-weight:600;display:none;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 #toast.ok{background:var(--green);color:#fff}
@@ -936,6 +973,21 @@ td.t-dok{max-width:160px;overflow:hidden;text-overflow:ellipsis;font-size:11px;c
     <div class="wl-ins" id="wl-ins"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></div><div><b>Pasang Project Controller</b><span>Akses dari layar utama.</span></div><button type="button" class="go" onclick="wlInstall()">Pasang</button><button type="button" class="x" onclick="$('wl-ins').classList.remove('show')" aria-label="Tutup">×</button></div>
     <button type="button" class="wl-skip" onclick="wlSkipForever()">Jangan tampilkan layar ini lagi</button>
   </section>
+  <section class="gt" aria-label="Masuk">
+    <div class="gt-card">
+      <div class="gt-logo"><img id="gt-logo" alt=""></div>
+      <h1>Masuk</h1>
+      <p class="s">Gunakan email dan PIN yang didaftarkan admin.</p>
+      <div class="err" id="gt-err" style="display:none"></div>
+      <label for="gt-email">Email</label>
+      <input id="gt-email" type="email" autocomplete="username" inputmode="email" onkeydown="if(event.key==='Enter')$('gt-pin').focus()">
+      <label for="gt-pin">PIN</label>
+      <input id="gt-pin" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')authLogin()">
+      <label class="rm"><input type="checkbox" id="gt-rm" checked> Ingat saya di perangkat ini (30 hari)</label>
+      <button type="button" class="wl-btn pri" id="gt-btn" onclick="authLogin()">Masuk</button>
+      <div class="hint">Belum punya akun atau lupa PIN? Hubungi admin dashboard.</div>
+    </div>
+  </section>
 </div>
 
 <!-- TOPBAR -->
@@ -954,6 +1006,9 @@ td.t-dok{max-width:160px;overflow:hidden;text-overflow:ellipsis;font-size:11px;c
     <button class="top-btn alert-btn" id="alert-btn" onclick="goPage('alerts',this)" style="display:none">
       🚨 Delay<span class="alert-count" id="alert-count">0</span>
     </button>
+    <div class="u-chip" id="u-chip" style="display:none"><button type="button" onclick="userMenuToggle(event)" aria-label="Akun"><span class="u-av" id="u-av">?</span><span id="u-name" class="hide-sm"></span></button>
+      <div class="u-menu" id="u-menu"><div class="who"><b id="u-n2"></b><span id="u-e2"></span><br><span class="u-role" id="u-r2"></span></div>
+        <button type="button" onclick="userPinOpen()">🔑 Ganti PIN</button><button type="button" id="u-adm" style="display:none" onclick="goPage('users');userMenuToggle()">👥 Manajemen User</button><button type="button" onclick="authLogout()">⎋ Keluar</button></div></div>
     <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Ganti tema terang / gelap">🌓</button>
     <div class="dot" id="conn-dot"></div>
     <span id="last-sync">—</span>
@@ -1014,6 +1069,10 @@ td.t-dok{max-width:160px;overflow:hidden;text-overflow:ellipsis;font-size:11px;c
   <div class="s-item" onclick="goPage('rsp',this)" id="si-rsp" style="color:var(--amber)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg>
     Ranking SPI
+  </div>
+  <div class="s-item" onclick="goPage('users',this)" id="si-users" style="color:var(--red);display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Manajemen User
   </div>
   <div class="s-item" onclick="goPage('lg',this)" id="si-lg" style="color:var(--cyan)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
@@ -1841,6 +1900,13 @@ td.t-dok{max-width:160px;overflow:hidden;text-overflow:ellipsis;font-size:11px;c
     <div class="sec-sub" id="lg-note" style="margin-top:8px"></div>
   </div>
 
+  <div class="page" id="page-users">
+    <div class="sec-hd"><div><div class="sec-title">👥 Manajemen User</div><div class="sec-sub">Daftar akun yang boleh masuk dashboard · disimpan di sheet app_users</div></div>
+      <button type="button" class="scw-dl" onclick="userForm()">＋ Tambah User</button></div>
+    <div class="tbl-wrap" style="overflow:auto"><table class="um-tbl"><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Status</th><th>Menu</th><th>Login terakhir</th><th></th></tr></thead><tbody id="um-body"><tr><td colspan="7" style="padding:24px;text-align:center">Memuat…</td></tr></tbody></table></div>
+    <div class="sec-sub" style="margin-top:10px">Peran: <b>ADMIN</b> semua menu + kelola user · <b>EDITOR</b> melihat + mengedit proyek · <b>VIEWER</b> hanya melihat. Kolom "Menu" kosong = semua menu. Perubahan tercatat di sheet <code>log_user</code>.</div>
+  </div>
+
   <div class="page" id="page-costcontrol">
     <div class="sec-hd">
       <div>
@@ -2023,6 +2089,7 @@ td.t-dok{max-width:160px;overflow:hidden;text-overflow:ellipsis;font-size:11px;c
   </div>
 </div>
 
+<div class="um-ov" id="um-ov"><div class="um-box" id="um-box"></div></div>
 <div id="toast"></div>
 
 <script>
@@ -2326,14 +2393,14 @@ function wlSkipForever(){ try{localStorage.setItem('pc_skip_welcome','1');}catch
 function wlEnter(page){
   try{sessionStorage.setItem('pc_welcomed','1');}catch(e){}
   $('loader').classList.add('out'); setTimeout(()=>{$('loader').style.display='none';},500);
-  if(page){ const el=document.getElementById('si-'+page); try{goPage(page,el);}catch(e){} }
+  if(page){ const el=document.getElementById('si-'+page); try{goPage(page,el);}catch(e){} } else authHome();
 }
 function ldFinish(){
   if(WL_SHOWN) return;
   const wait=Math.max(0,2000-(Date.now()-LD_T0));   // beri waktu animasi pembuka tampil utuh
   setTimeout(()=>{
     let skip=false; try{skip=!!(localStorage.getItem('pc_skip_welcome')||sessionStorage.getItem('pc_welcomed'));}catch(e){}
-    if(skip||document.body.classList.contains('printing')){ $('loader').classList.add('out'); setTimeout(()=>{$('loader').style.display='none';},500); return; }
+    if(skip||document.body.classList.contains('printing')){ $('loader').classList.add('out'); setTimeout(()=>{$('loader').style.display='none';},500); authHome(); return; }
     WL_SHOWN=true; $('loader').classList.add('wl-on');
   },wait);
 }
@@ -3372,7 +3439,7 @@ function openModal(src,idx){
 
   $('m-title').textContent=pn(r);
   $('m-sub').textContent=kodeStr+' · '+cl(r[C.SPI])+' · Tahun '+cl(r[C.TAHUN])+' · '+cl(r[C.AREA]);
-  $('m-edit-btn').style.display=(EDIT_URL||cl(r[C.STATUS])==='PROGRESS')?'block':'none';
+  $('m-edit-btn').style.display=(EDIT_URL?canEdit():cl(r[C.STATUS])==='PROGRESS')?'block':'none';
   $('m-body').innerHTML=`
     <div class="m-tabs">
       <div class="m-tab active" onclick="swTab(0)">Detail</div>
@@ -3618,7 +3685,6 @@ function applyEdit(){
 /* ══ EDIT LANGSUNG KE SHEET "list" (lewat Apps Script web app edit_list.gs) ══ */
 const EDIT_URL = 'https://script.google.com/macros/s/AKfycbzn3cjz8GBrgaH8nOs8WYwgqpCW-zEWNUkv8CA83rJrCz3X0FHCXOCgRtc7HmuXqHO2/exec';   /* ← tempel URL web app (…/exec) di sini setelah deploy edit_list.gs. Kosong = mode lama (buka Google Sheets) */
 let EDIT_SESS=null, EDIT_OVERLAY={};
-try{const s=sessionStorage.getItem('edSess'); if(s) EDIT_SESS=JSON.parse(s);}catch(e){}
 const EDIT_FIELDS=[
   {g:'Proyek'},
   {k:'PROYEK',h:'NAMA PROYEK',l:'Nama Proyek',t:'t',w:2},
@@ -3676,11 +3742,10 @@ async function edLogin(){
     const j=await edPost({action:'login',email,pin});
     if(!j.ok){edLoginView(j.error||'Gagal masuk');return;}
     EDIT_SESS={email:j.email,pin,role:j.role};
-    try{sessionStorage.setItem('edSess',JSON.stringify(EDIT_SESS));}catch(e){}
     edFormView();
   }catch(e){edLoginView('Tidak bisa menghubungi server edit: '+e.message);}
 }
-function edLogout(){EDIT_SESS=null;try{sessionStorage.removeItem('edSess');}catch(e){} edLoginView();}
+function edLogout(){authLogout();}
 function edFormView(msg){
   const r=CURRENT_ROW; if(!r) return;
   const STS=['PROGRESS','FINISH','FINISH RETENSI','RETENSI','BATAL'];
@@ -3718,8 +3783,8 @@ async function edSave(){
   if(changes['STATUS']==='BATAL'&&!confirm('Ubah status proyek menjadi BATAL?')) return;
   const btn=$('ed-save-btn'); btn.disabled=true; btn.textContent='Menyimpan…';
   try{
-    const j=await edPost({action:'save',email:EDIT_SESS.email,pin:EDIT_SESS.pin,kode:cl(r[C.KODE]),spi:cl(r[C.SPI]),tahun:cl(r[C.TAHUN]),nama:cl(r[C.PROYEK]),changes,expected});
-    if(!j.ok){ if(/PIN|Email|akun/i.test(j.error||'')){EDIT_SESS=null;try{sessionStorage.removeItem('edSess');}catch(e){} edLoginView(j.error);} else edFormView(j.error||'Gagal menyimpan'); return; }
+    const j=await edPost({action:'save',email:EDIT_SESS.email,...(EDIT_SESS.token?{token:EDIT_SESS.token}:{pin:EDIT_SESS.pin}),kode:cl(r[C.KODE]),spi:cl(r[C.SPI]),tahun:cl(r[C.TAHUN]),nama:cl(r[C.PROYEK]),changes,expected});
+    if(!j.ok){ if(/Sesi berakhir/i.test(j.error||'')){authLogout();} else if(/PIN|Email|akun/i.test(j.error||'')){EDIT_SESS=null; edLoginView(j.error);} else edFormView(j.error||'Gagal menyimpan'); return; }
     const kk=edRowKey(r); EDIT_OVERLAY[kk]=EDIT_OVERLAY[kk]||{};
     Object.entries(newVals).forEach(([k,v])=>{r[C[k]]=v; EDIT_OVERLAY[kk][C[k]]={v,t:Date.now()};});
     closeEdit(); closeModal();
@@ -6036,6 +6101,7 @@ function tgtExport(){
 }
 
 function goPage(page,el){
+  { const nk=(page==='finansial'||page==='tagihan')?'invoice':page; if(AUTH&&nk!=='users'&&AUTH.akses.length&&!AUTH.akses.includes(nk)){toast('Anda tidak punya akses ke menu ini','err');return;} if(nk==='users'&&(!AUTH||AUTH.role!=='ADMIN')){toast('Hanya ADMIN','err');return;} }
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   $('page-'+page)?.classList.add('active');
   document.querySelectorAll('.s-item,.bn-btn').forEach(i=>i.classList.remove('active'));
@@ -6052,6 +6118,7 @@ function goPage(page,el){
   if(page==='sph') buildSph();
   if(page==='rsp') buildRsp();
   if(page==='lg') buildLg();
+  if(page==='users') userLoad();
 }
 function filterToArea(a){goPage('database',$('si-database'));MS_SEL['df-area']=new Set([a]);msFill('df-area',MS_VALS['df-area']||[a]);filterDB();}
 function filterToStatus(s){goPage('database',$('si-database'));$('df-status').value=s;filterDB();}
@@ -6486,11 +6553,144 @@ function initCostControl() {
   renderCC();
 }
 
+
+/* ══ LOGIN & MANAJEMEN USER ══ */
+let AUTH=null;
+const AUTH_KEY='pc_auth';
+const AUTH_MENUS=[['dash','Dashboard'],['mgmt','Ringkasan Manajemen'],['progress','Proyek Berjalan'],['database','Database'],['invoice','Invoice'],['pic','Ringkasan PIC'],['scweek','Realisasi SC Teknik'],['target','Target Bulanan'],['alerts','Alert Delay'],['costcontrol','Cost Control'],['sph','SPH Penawaran'],['rsp','Ranking SPI'],['lg','Log Progress']];
+const canEdit=()=>!AUTH||AUTH.role==='ADMIN'||AUTH.role==='EDITOR';
+function authStore(){try{return localStorage.getItem(AUTH_KEY)?localStorage:sessionStorage;}catch(e){return null;}}
+function authRead(){try{const s=localStorage.getItem(AUTH_KEY)||sessionStorage.getItem(AUTH_KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
+function authWrite(a,remember){try{localStorage.removeItem(AUTH_KEY);sessionStorage.removeItem(AUTH_KEY);(remember?localStorage:sessionStorage).setItem(AUTH_KEY,JSON.stringify({email:a.email,token:a.token}));}catch(e){}}
+function authClear(){try{localStorage.removeItem(AUTH_KEY);sessionStorage.removeItem(AUTH_KEY);}catch(e){}}
+function authGate(msg){
+  const l=$('loader'); l.style.display=''; l.classList.remove('out','wl-on'); l.classList.add('gt-on');
+  const e=$('gt-err'); if(msg){e.textContent=msg;e.style.display='block';}else e.style.display='none';
+  const b=$('gt-btn'); if(b){b.disabled=false;b.textContent='Masuk';}
+  try{$('gt-logo').src=$('brand-img').src;}catch(x){}
+  setTimeout(()=>{try{($('gt-email').value?$('gt-pin'):$('gt-email')).focus();}catch(x){}},150);
+}
+function authSet(j,token,remember){
+  AUTH={email:j.email,role:j.role,nama:j.nama||'',akses:String(j.akses||'').split(/[,;\s]+/).map(x=>x.trim().toLowerCase()).filter(Boolean),token};
+  EDIT_SESS={email:AUTH.email,role:AUTH.role,token:AUTH.token};
+  if(remember!==undefined) authWrite(AUTH,remember);
+  authApply();
+}
+function authCan(key){return !AUTH||AUTH.role==='ADMIN'&&key==='users'||(key==='users'?false:(!AUTH.akses.length||AUTH.akses.includes(key)));}
+function authApply(){
+  const allowed=k=>!AUTH.akses.length||AUTH.role==='ADMIN'&&false||AUTH.akses.includes(k);
+  const hide=AUTH_MENUS.map(m=>m[0]).filter(k=>!allowed(k));
+  let st=$('auth-style'); if(!st){st=document.createElement('style');st.id='auth-style';document.head.appendChild(st);}
+  st.textContent=hide.map(k=>`#si-${k},#bn-${k}`).join(',')+(hide.length?'{display:none!important}':'');
+  if(AUTH.role==='ADMIN') $('si-users').style.display=''; else $('si-users').style.display='none';
+  $('u-chip').style.display='';
+  const nm=AUTH.nama||AUTH.email.split('@')[0];
+  $('u-av').textContent=nm.trim().charAt(0).toUpperCase(); $('u-name').textContent=nm;
+  $('u-n2').textContent=nm; $('u-e2').textContent=AUTH.email; const r=$('u-r2'); r.textContent=AUTH.role; r.className='u-role '+AUTH.role;
+  $('u-adm').style.display=AUTH.role==='ADMIN'?'block':'none';
+  AUTH.home=AUTH_MENUS.map(m=>m[0]).find(allowed)||'dash';
+}
+function authHome(){ if(AUTH&&AUTH.akses.length&&!AUTH.akses.includes('dash')){ try{goPage(AUTH.home,$('si-'+AUTH.home));}catch(e){} } }
+async function authBoot(){
+  if(!EDIT_URL){ loadData(false); return; }
+  const s=authRead();
+  if(!s||!s.token){ authGate(); return; }
+  ldP(4,'Memeriksa sesi…');
+  try{
+    const j=await edPost({action:'me',email:s.email,token:s.token});
+    if(!j.ok){ authClear(); authGate(j.expired?'Sesi berakhir, silakan masuk lagi.':(j.error||'')); return; }
+    authSet(j,s.token); loadData(false);
+  }catch(e){ authGate('Tidak bisa menghubungi server login: '+e.message); }
+}
+async function authLogin(){
+  const email=$('gt-email').value.trim(), pin=$('gt-pin').value; const e=$('gt-err');
+  if(!email||!pin){e.textContent='Isi email dan PIN';e.style.display='block';return;}
+  const b=$('gt-btn'); b.disabled=true; b.textContent='Memeriksa…'; e.style.display='none';
+  try{
+    const rm=$('gt-rm').checked, j=await edPost({action:'login',email,pin,days:rm?30:1});
+    if(!j.ok){ authGate(j.error||'Gagal masuk'); return; }
+    $('gt-pin').value='';
+    authSet(j,j.token,rm);
+    const l=$('loader'); l.classList.remove('gt-on'); ldP(6,'Menghubungkan ke Google Sheets…'); loadData(false);
+  }catch(x){ authGate('Tidak bisa menghubungi server login: '+x.message); }
+}
+function authLogout(){ authClear(); try{sessionStorage.removeItem('pc_welcomed');}catch(e){} location.reload(); }
+function userMenuToggle(ev){ if(ev) ev.stopPropagation(); $('u-menu').classList.toggle('open'); }
+document.addEventListener('click',e=>{ if(!e.target.closest('#u-chip')) $('u-menu')?.classList.remove('open'); });
+
+/* — ganti PIN sendiri — */
+function umOpen(html){ $('um-box').innerHTML=html; $('um-ov').classList.add('open'); }
+function umClose(){ $('um-ov').classList.remove('open'); }
+function userPinOpen(){
+  $('u-menu').classList.remove('open');
+  umOpen(`<h3>🔑 Ganti PIN</h3><div id="um-e"></div>
+    <div class="um-f"><label>PIN lama</label><input id="pn-old" type="password" autocomplete="current-password"></div>
+    <div class="um-f"><label>PIN baru (min. 6 karakter)</label><input id="pn-new" type="password" autocomplete="new-password"></div>
+    <div class="um-f"><label>Ulangi PIN baru</label><input id="pn-new2" type="password" autocomplete="new-password"></div>
+    <div class="um-act"><button class="ef-btn cancel" onclick="umClose()">Batal</button><button class="ef-btn save" id="pn-btn" onclick="userPinSave()">Simpan</button></div>`);
+}
+async function userPinSave(){
+  const o=$('pn-old').value,n=$('pn-new').value,n2=$('pn-new2').value, er=t=>{$('um-e').innerHTML=`<div class="um-err">${scwEsc(t)}</div>`;};
+  if(!o||!n) return er('Isi PIN lama dan PIN baru'); if(n.length<6) return er('PIN baru minimal 6 karakter'); if(n!==n2) return er('Ulangi PIN baru dengan benar');
+  const b=$('pn-btn'); b.disabled=true; b.textContent='Menyimpan…';
+  try{
+    const j=await edPost({action:'changePin',email:AUTH.email,pin:o,newPin:n});
+    if(!j.ok){ b.disabled=false; b.textContent='Simpan'; return er(j.error||'Gagal'); }
+    const rm=!!(()=>{try{return localStorage.getItem(AUTH_KEY);}catch(e){return null;}})();
+    authSet(j,j.token,rm); umClose(); toast('PIN berhasil diganti','ok');
+  }catch(e){ b.disabled=false; b.textContent='Simpan'; er('Tidak bisa menghubungi server: '+e.message); }
+}
+
+/* — manajemen user (ADMIN) — */
+let UM_LIST=[];
+async function userLoad(){
+  if(!AUTH||AUTH.role!=='ADMIN') return;
+  $('um-body').innerHTML='<tr><td colspan="7" style="padding:24px;text-align:center">Memuat…</td></tr>';
+  try{
+    const j=await edPost({action:'users.list',email:AUTH.email,token:AUTH.token});
+    if(!j.ok){ $('um-body').innerHTML=`<tr><td colspan="7" style="padding:24px;text-align:center;color:var(--red)">${scwEsc(j.error||'Gagal')}</td></tr>`; return; }
+    UM_LIST=j.users; userRender();
+  }catch(e){ $('um-body').innerHTML=`<tr><td colspan="7" style="padding:24px;text-align:center;color:var(--red)">Tidak bisa menghubungi server: ${scwEsc(e.message)}</td></tr>`; }
+}
+function userRender(){
+  $('um-body').innerHTML=UM_LIST.map((u,i)=>{
+    const ak=u.akses?u.akses.split(/[,;\s]+/).filter(Boolean):[];
+    return `<tr class="${u.status==='AKTIF'?'':'um-off'}"><td><b>${scwEsc(u.nama||'—')}</b></td><td>${scwEsc(u.email)}${u.punyaPin?'':' <span style="color:var(--red)" title="Belum punya PIN">⚠ tanpa PIN</span>'}</td><td><span class="u-role ${u.role}">${u.role}</span></td><td><span class="um-st ${u.status}">${u.status}</span></td><td>${ak.length?ak.length+' menu':'Semua'}</td><td style="font-family:var(--mono);font-size:11px">${scwEsc(u.login||'—')}</td><td style="text-align:right"><button class="ef-btn cancel" onclick="userForm(${i})">Ubah</button></td></tr>`;
+  }).join('')||'<tr><td colspan="7" style="padding:24px;text-align:center">Belum ada user</td></tr>';
+}
+function userForm(i){
+  const u=i==null?{email:'',nama:'',role:'VIEWER',status:'AKTIF',akses:''}:UM_LIST[i], isNew=i==null;
+  const ak=new Set((u.akses||'').split(/[,;\s]+/).filter(Boolean)), all=!ak.size;
+  umOpen(`<h3>${isNew?'＋ Tambah User':'Ubah User'}</h3><div id="um-e"></div>
+    <div class="um-f"><label>Email</label><input id="uf-email" type="email" value="${scwEsc(u.email)}" ${isNew?'':'disabled'}></div>
+    <div class="um-f"><label>Nama</label><input id="uf-nama" value="${scwEsc(u.nama)}"></div>
+    <div class="um-f" style="grid-template-columns:1fr 1fr;gap:10px"><div class="um-f" style="margin:0"><label>Peran</label><select id="uf-role">${['ADMIN','EDITOR','VIEWER'].map(r=>`<option ${u.role===r?'selected':''}>${r}</option>`).join('')}</select></div>
+      <div class="um-f" style="margin:0"><label>Status</label><select id="uf-status">${['AKTIF','NONAKTIF'].map(r=>`<option ${u.status===r?'selected':''}>${r}</option>`).join('')}</select></div></div>
+    <div class="um-f"><label>${isNew?'PIN awal (min. 6 karakter)':'Reset PIN (kosongkan bila tidak diubah)'}</label><input id="uf-pin" type="text" autocomplete="off" placeholder="${isNew?'':'••••••'}"></div>
+    <div class="um-f"><label>Menu yang boleh dibuka</label>
+      <label style="display:flex;gap:7px;align-items:center;font-size:12px;color:var(--text2)"><input type="checkbox" id="uf-all" ${all?'checked':''} onchange="document.querySelectorAll('.uf-m').forEach(c=>{c.disabled=this.checked;if(this.checked)c.checked=false;})"> Semua menu</label>
+      <div class="um-ck">${AUTH_MENUS.map(m=>`<label><input type="checkbox" class="uf-m" value="${m[0]}" ${ak.has(m[0])?'checked':''} ${all?'disabled':''}> ${m[1]}</label>`).join('')}</div></div>
+    <div class="um-act"><button class="ef-btn cancel" onclick="umClose()">Batal</button><button class="ef-btn save" id="uf-btn" onclick="userSave()">Simpan</button></div>`);
+}
+async function userSave(){
+  const er=t=>{$('um-e').innerHTML=`<div class="um-err">${scwEsc(t)}</div>`;};
+  const user={email:$('uf-email').value.trim(),nama:$('uf-nama').value.trim(),role:$('uf-role').value,status:$('uf-status').value,pin:$('uf-pin').value.trim(),
+    akses:$('uf-all').checked?'':[...document.querySelectorAll('.uf-m:checked')].map(c=>c.value).join(',')};
+  if(!user.email) return er('Email wajib diisi');
+  if(!$('uf-all').checked&&!user.akses) return er('Pilih minimal satu menu, atau centang "Semua menu"');
+  const b=$('uf-btn'); b.disabled=true; b.textContent='Menyimpan…';
+  try{
+    const j=await edPost({action:'users.save',email:AUTH.email,token:AUTH.token,user});
+    if(!j.ok){ b.disabled=false; b.textContent='Simpan'; return er(j.error||'Gagal'); }
+    umClose(); toast(j.baru?'User ditambahkan':'User diperbarui','ok'); userLoad();
+  }catch(e){ b.disabled=false; b.textContent='Simpan'; er('Tidak bisa menghubungi server: '+e.message); }
+}
+
 /* ══ INIT ══ */
 window.onload=()=>{
   const bi=$('brand-img'),fv=$('app-favicon');
   if(bi&&fv) fv.href=bi.src; // favicon memakai gambar logo yang sama
-  loadData(false);
+  authBoot();
   // Auto-hide bnav scroll hint setelah user scroll
   const bnavInner = document.querySelector('.bnav-inner');
   if(bnavInner){
