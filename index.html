@@ -3732,8 +3732,14 @@ function edLoginView(msg){
     <div class="ef-actions"><button class="ef-btn cancel" onclick="closeEdit()">Batal</button><button class="ef-btn save" id="ed-login-btn" onclick="edLogin()">Masuk</button></div>`;
 }
 async function edPost(body){
-  const res=await fetch(EDIT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
-  return res.json();
+  const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),35000);
+  try{
+    const res=await fetch(EDIT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ac.signal});
+    return await res.json();
+  }catch(e){
+    if(e&&e.name==='AbortError') throw new Error('server tidak merespons (lebih dari 35 detik), coba lagi');
+    throw e;
+  }finally{ clearTimeout(tm); }
 }
 async function edLogin(){
   const email=$('ed-email').value.trim(), pin=$('ed-pin').value; if(!email||!pin){edLoginView('Isi email dan PIN');return;}
