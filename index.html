@@ -6609,6 +6609,7 @@ async function authLogin(){
   try{
     const rm=$('gt-rm').checked, j=await edPost({action:'login',email,pin,days:rm?30:1});
     if(!j.ok){ authGate(j.error||'Gagal masuk'); return; }
+    if(!j.token){ authGate('Server Apps Script masih versi lama (login tidak mengirim token). Pastikan URL /exec yang dipakai dashboard sudah men-deploy kode edit_list_mandiri.gs terbaru.'); return; }
     $('gt-pin').value='';
     authSet(j,j.token,rm);
     const l=$('loader'); l.classList.remove('gt-on'); ldP(6,'Menghubungkan ke Google Sheets…'); loadData(false);
@@ -6648,7 +6649,7 @@ async function userLoad(){
   $('um-body').innerHTML='<tr><td colspan="7" style="padding:24px;text-align:center">Memuat…</td></tr>';
   try{
     const j=await edPost({action:'users.list',email:AUTH.email,token:AUTH.token});
-    if(!j.ok){ $('um-body').innerHTML=`<tr><td colspan="7" style="padding:24px;text-align:center;color:var(--red)">${scwEsc(j.error||'Gagal')}</td></tr>`; return; }
+    if(!j.ok){ if(/Sesi berakhir|wajib diisi/i.test(j.error||'')){ authLogout(); return; } $('um-body').innerHTML=`<tr><td colspan="7" style="padding:24px;text-align:center;color:var(--red)">${scwEsc(j.error||'Gagal')}</td></tr>`; return; }
     UM_LIST=j.users; userRender();
   }catch(e){ $('um-body').innerHTML=`<tr><td colspan="7" style="padding:24px;text-align:center;color:var(--red)">Tidak bisa menghubungi server: ${scwEsc(e.message)}</td></tr>`; }
 }
